@@ -328,7 +328,7 @@ public final class Solver implements ISolver, IMeasures, IOutputFactory {
         searchMonitors.afterClose();
         // restoration
 //        return newSolutionFound;
-        return false;
+        return !stop;
     }
 
     /**

@@ -2,7 +2,6 @@ package org.chocosolver.examples.integer;
 
 import org.chocosolver.solver.Model;
 import org.chocosolver.solver.Solver;
-import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.variables.IntVar;
 
 public final class DivisionPropagatorInitialProp {
@@ -33,8 +32,13 @@ public final class DivisionPropagatorInitialProp {
 //        System.out.println("For the constraint x / y = z");
 //        System.out.println("BEFORE propagation: x=[" + xLB + "," + xUB + "], y=[" + yLB + "," + yUB + "], z=[" + zLB + "," + zUB + "]");
         Solver solver = model.getSolver();
-        solver.solve();
+        boolean sat = solver.solve();
 //        System.out.println("AFTER propagation: x=[" + x.getLB() + "," + x.getUB() + "], y=[" + y.getLB() + "," + y.getUB() + "], z=[" + z.getLB() + "," + z.getUB() + "]");
-        System.out.println(x.getLB() + " " + x.getUB() + " " + y.getLB() + " " + y.getUB() + " " + z.getLB() + " " + z.getUB());
+        if (sat) {
+            System.out.println(x.getLB() + " " + x.getUB() + " " + y.getLB() + " " + y.getUB() + " " + z.getLB() + " " + z.getUB());
+        } else {
+            System.out.println("UNSAT");
+        }
+
     }
 }
