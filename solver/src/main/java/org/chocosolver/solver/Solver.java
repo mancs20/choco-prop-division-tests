@@ -321,13 +321,14 @@ public final class Solver implements ISolver, IMeasures, IOutputFactory {
             searchMonitors.afterInitialize(ok);
         }
         // solve
-        boolean newSolutionFound = searchLoop();
+//        boolean newSolutionFound = searchLoop();
         // close
         searchMonitors.beforeClose();
         closeSearch();
         searchMonitors.afterClose();
         // restoration
-        return newSolutionFound;
+//        return newSolutionFound;
+        return false;
     }
 
     /**
